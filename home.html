@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- Centering container -->
+<div style="text-align: center;">
+
+  <h2>Welcome to the Donation Tracking System</h2>
+ 
+ 
+<!-- Slider Section -->
+<div class="slider-container">
+  <div class="slider">
+    <img src="{{ url_for('static', filename='img 13.jpg') }}" alt="Slide 1" class="slide active">
+    <img src="{{ url_for('static', filename='img 14.jpg') }}" alt="Slide 2" class="slide">
+    <img src="{{ url_for('static', filename='img 15.jpg') }}" alt="Slide 3" class="slide">
+  </div>
+</div>
+
+  <!-- Main banner image -->
+
+  <!-- Inline CSS for gallery -->
+  <style>
+    .gallery-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+      justify-content: center; /* Center the gallery items */
+    }
+
+    .gallery {
+      border: 1px solid #ccc;
+      width: 200px;
+      text-align: center;
+      overflow: hidden;
+      border-radius: 10px;
+      transition: 0.3s;
+      background: #fff;
+      text-decoration: none; /* Remove underline from link */
+    }
+
+    .gallery a {
+      text-decoration: none;
+      color: inherit; /* Inherit color from parent */
+      display: block;
+    }
+
+    .gallery:hover {
+      border-color: #007BFF;
+      transform: scale(1.05);
+      box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .desc {
+      padding: 10px;
+      font-weight: bold;
+      background-color: #f4f4f4;
+    }
+  </style>
+
+  <!-- Gallery Section -->
+  <div class="gallery-container">
+    <div class="gallery">
+      <a href="{{ url_for('home') }}">
+        <img src="{{ url_for('static', filename='img 4.jpg') }}" alt="Home">
+        <div class="desc">Home</div>
+      </a>
+    </div>
+
+    <div class="gallery">
+      <a href="{{ url_for('donors') }}">
+        <img src="{{ url_for('static', filename='img 6.jpg') }}" alt="Donors">
+        <div class="desc">Manage Donors</div>
+      </a>
+    </div>
+
+    <div class="gallery">
+      <a href="{{ url_for('donations') }}">
+        <img src="{{ url_for('static', filename='img 2.jpg') }}" alt="Donations">
+        <div class="desc">Record Donations</div>
+      </a>
+    </div>
+
+    <div class="gallery">  
+      <a href="{{ url_for('reports') }}">
+        <img src="{{ url_for('static', filename='img 5.jpg') }}" alt="Reports">
+        <div class="desc">View Reports</div>
+      </a>
+    </div>
+  </div>
+
+</div>
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.remove('active');
+      if (i === index) {
+        slide.classList.add('active');
+      }
+    });
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  }
+
+  setInterval(nextSlide, 3000); // Change slide every 3 seconds
+</script>
+
+{% endblock %}
